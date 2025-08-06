@@ -1,9 +1,7 @@
 package com.pfbf.msProductos.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.pfbf.msProductos.dto.CrearProductoDTO;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,6 +15,7 @@ import java.util.Date;
 @Table(name = "productos")
 public class Productos {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     @Column(unique = true, nullable = false)
     private String codigo;
@@ -30,5 +29,20 @@ public class Productos {
     private String categoria;
     private Boolean activo;
     private Date fechaAlta;
-    private Integer id_comercio;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_comercio")
+    private Comercios comercio;
+
+    public Productos(CrearProductoDTO prducto){
+        this.codigo = prducto.getCodigo();
+        this.nombre = prducto.getNombre();
+        this.precio = prducto.getPrecio();
+        this.stock = prducto.getStock();
+        this.descripcion = prducto.getDescripcion();
+        this.imagen = prducto.getImagen();
+        this.categoria = prducto.getCategoria();
+        this.activo = prducto.getActivo();
+        this.fechaAlta = prducto.getFechaAlta();
+        this.comercio = prducto.getId_comercio();
+    }
 }
