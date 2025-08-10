@@ -1,8 +1,7 @@
 package com.pfbf.msVentas.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.pfbf.msVentas.dto.CrearDetallesDTO;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +17,17 @@ public class DetallesVentas {
     private Integer cantidad;
     private Double precioUnitario;
     private Double subTotal;
-    private Integer id_ventas;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_ventas")
+    private Ventas ventas;
     private Integer id_producto;
+
+    public DetallesVentas(CrearDetallesDTO crearDTO) {
+        this.cantidad = crearDTO.getCantidad();
+        this.precioUnitario = crearDTO.getPrecioUnitario();
+        this.subTotal = crearDTO.getSubTotal();
+        this.id_producto = crearDTO.getId_producto();
+        this.ventas = crearDTO.getVentas();
+
+    }
 }

@@ -14,15 +14,15 @@
         <module name="msEntregas" />
         <module name="msResenas" />
         <module name="msVentas" />
-        <module name="msUsuarios" />
       </profile>
-      <profile name="Annotation profile for msProductos" enabled="true">
+      <profile name="Annotation profile for msUsuarios" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
         </processorPath>
+        <module name="msUsuarios" />
         <module name="msProductos" />
       </profile>
     </annotationProcessing>

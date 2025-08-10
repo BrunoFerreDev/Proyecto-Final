@@ -1,31 +1,28 @@
 package com.pfbf.ms_usuarios.msUsuarios.model.subModel;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.Email;
+import com.pfbf.ms_usuarios.msUsuarios.model.Direcciones;
+import com.pfbf.ms_usuarios.msUsuarios.model.Usuarios;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
 @Table(name = "clientes")
-public class Clientes {
+@Inheritance(strategy = InheritanceType.JOINED)
+public class Clientes extends Usuarios {
     @Id
     private Integer id;
-    private String nombre, apellidos;
-    @Column(unique = true, nullable = false)
-    private String dni;
-    @Column(unique = true, nullable = false)
-    @Email
-    private String email;
-    private String telefono;
-    private String estado;
-    private Date fechaAlta;
+    private final String rol = "CLIENTE";
+
+    @OneToMany(mappedBy = "clientes", fetch = FetchType.LAZY)
+    private Set<Direcciones> direcciones = new HashSet<>();
+
+
 }
